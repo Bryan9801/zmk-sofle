@@ -115,6 +115,7 @@ parse_config:
   trans_legend:
     tap: $$mdi:transfer$$
     type: trans
+  preprocess: true
   zmk_additional_includes:
       - "zmk-helpers/include"    
 
