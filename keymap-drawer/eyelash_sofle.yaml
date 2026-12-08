@@ -198,6 +198,9 @@ layers:
 combos:
 - p: [34, 35]
   k: $$mdi:keyboard-esc$$
+  l: [LAYER0]
+- p: [34, 35]
+  k: $$mdi:keyboard-esc$$
 - p: [21, 22]
   k: _
   l: [LAYER1, LAYER0]
