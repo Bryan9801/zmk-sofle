@@ -117,7 +117,7 @@ parse_config:
     type: trans
   preprocess: true
   zmk_additional_includes:
-      - "zmk-helpers/include"    
+      - "config/zmk-helpers"    
 
   raw_binding_map:
     # Layers
