@@ -60,6 +60,12 @@
             key-positions = <34 35>;
             timeout-ms = <40>;
         };
+
+        Underscore {
+            bindings = <&kp UNDERSCORE>;
+            key-positions = <21 22>;
+            layers = <1 0>;
+        };
     };
 
     macros {
@@ -97,11 +103,11 @@
 
         Symbol {
             bindings = <
-&kp F12       &kp F1            &kp F2          &kp F3            &kp F4             &kp F5           &mmv MOVE_UP     &kp F6       &kp F7                &kp F8                 &kp F9         &kp F10            &kp F11
-&trans        &kp SINGLE_QUOTE  &kp LESS_THAN   &kp GREATER_THAN  &kp SLASH          &kp PIPE         &mmv MOVE_DOWN   &kp CARET    &kp LEFT_BRACE        &kp RIGHT_BRACE        &kp DOLLAR     &none              &none
-&kp CAPSLOCK  &kp ASTERISK      &kp MINUS       &kp PLUS          &kp EQUAL          &kp AMPERSAND    &mmv MOVE_LEFT   &kp HASH     &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp SEMICOLON  &kp APOSTROPHE     &none
-&trans        &kp TILDE         &kp UNDERSCORE  &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp PERCENT      &mmv MOVE_RIGHT  &kp AT_SIGN  &kp COLON             &none                  &none          &kp DOUBLE_QUOTES  &none
-&kp C_MUTE    &trans            &trans          &trans            &trans             &trans           &mkp LCLK        &trans       &trans                &trans                 &trans         &trans
+&kp F12       &kp F1            &kp F2         &kp F3            &kp F4             &kp F5           &mmv MOVE_UP     &kp F6       &kp F7                &kp F8                 &kp F9         &kp F10            &kp F11
+&trans        &kp SINGLE_QUOTE  &kp LESS_THAN  &kp GREATER_THAN  &kp MINUS          &kp PIPE         &mmv MOVE_DOWN   &kp CARET    &kp LEFT_BRACE        &kp RIGHT_BRACE        &kp DOLLAR     &kp UNDERSCORE     &none
+&kp CAPSLOCK  &kp EXCLAMATION   &kp SLASH      &kp ASTERISK      &kp EQUAL          &kp AMPERSAND    &mmv MOVE_LEFT   &kp HASH     &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp SEMICOLON  &kp APOSTROPHE     &none
+&trans        &kp TILDE         &kp PLUS       &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp PERCENT      &mmv MOVE_RIGHT  &kp AT_SIGN  &kp COLON             &kp COMMA              &kp PERIOD     &kp DOUBLE_QUOTES  &none
+&kp C_MUTE    &trans            &trans         &trans            &trans             &trans           &mkp LCLK        &trans       &trans                &trans                 &trans         &trans
             >;
 
             sensor-bindings = <&rsr_vol &rsr_trans>;
