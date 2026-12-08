@@ -58,12 +58,6 @@ ZMK_COMBO(esc, &kp ESC, 34 35, 0, 40)
     combos {
         compatible = "zmk,combos";
 
-        jk-escape {
-            bindings = <&kp ESCAPE>;
-            key-positions = <34 35>;
-            timeout-ms = <40>;
-        };
-
         Underscore {
             bindings = <&kp UNDERSCORE>;
             key-positions = <21 22>;
