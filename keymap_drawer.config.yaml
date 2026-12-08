@@ -115,6 +115,8 @@ parse_config:
   trans_legend:
     tap: $$mdi:transfer$$
     type: trans
+  zmk_additional_includes:
+      - "zmk-helpers/include"    
 
   raw_binding_map:
     # Layers
