@@ -1,6 +1,18 @@
 #define ZMK_POINTING_DEFAULT_MOVE_VAL 1200  // 600
 #define ZMK_POINTING_DEFAULT_SCRL_VAL 25   // 10
 
+// Zero-based positions in the Eyelash Sofle matrix transform, grouped by row.
+#define KEYS_L  0  1  2  3  4  5 \
+               13 14 15 16 17 18 \
+               26 27 28 29 30 31 \
+               39 40 41 42 43 44 \
+               52  // Left encoder press
+#define KEYS_R  7  8  9 10 11 12 \
+               20 21 22 23 24 25 \
+               33 34 35 36 37 38 \
+               46 47 48 49 50 51
+#define THUMBS 53 54 55 56 57  59 60 61 62 63
+
 #include <input/processors.dtsi>
 #include <zephyr/dt-bindings/input/input-event-codes.h>
 #include <behaviors/runtime-sensor-rotate.dtsi>
@@ -27,6 +39,18 @@
 };
 
 &soft_off { hold-time-ms = <2000>; };
+
+/* Timeless home-row layer-taps */
+#define QUICK_TAP_MS 175
+
+#define MAKE_HRM(NAME, HOLD, TAP, TRIGGER_POS)                                 \
+  ZMK_HOLD_TAP(NAME, bindings = <HOLD>, <TAP>; flavor = "balanced";            \
+               tapping-term-ms = <280>; quick-tap-ms = <QUICK_TAP_MS>;         \
+               require-prior-idle-ms = <150>; hold-trigger-on-release;         \
+               hold-trigger-key-positions = <TRIGGER_POS>;)
+
+MAKE_HRM(hml, &mo, &kp, KEYS_R THUMBS)
+MAKE_HRM(hmr, &mo, &kp, KEYS_L THUMBS)
 
 ZMK_COMBO(esc, &kp ESC, 34 35, 0, 40)
 
@@ -89,7 +113,7 @@ ZMK_COMBO(esc, &kp ESC, 34 35, 0, 40)
             bindings = <
 &kp ESCAPE      &kp N1  &kp N2        &kp N3            &kp N4   &kp N5       &kp UP_ARROW     &kp N6         &kp N7      &kp N8      &kp N9   &kp N0    &kp DELETE
 &kp TAB         &kp Q   &kp W         &kp E             &kp R    &kp T        &kp DOWN_ARROW   &kp Y          &kp U       &kp I       &kp O    &kp P     &kp BACKSLASH
-&kp LEFT_GUI    &kp A   &kp S         &kp D             &lt 2 F  &kp G        &kp LEFT_ARROW   &kp H          &kp J       &kp K       &kp L    &kp SEMI  &kp RIGHT_COMMAND
+&kp LEFT_GUI    &kp A   &kp S         &kp D             &hml 2 F &kp G        &kp LEFT_ARROW   &kp H          &hmr 2 J    &kp K       &kp L    &kp SEMI  &kp RIGHT_COMMAND
 &kp LEFT_SHIFT  &kp Z   &kp X         &kp C             &kp V    &kp B        &kp RIGHT_ARROW  &kp N          &kp M       &kp COMMA   &kp DOT  &kp FSLH  &kp RIGHT_SHIFT
 &trans          &none   &kp LEFT_ALT  &kp LEFT_CONTROL  &mo 1    &kp SPACE    &kp ENTER        &kp BACKSPACE  &kp RETURN  &caps_word  &none    &mo 3
             >;
