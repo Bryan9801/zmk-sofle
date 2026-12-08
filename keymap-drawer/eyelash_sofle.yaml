@@ -80,7 +80,7 @@ layers:
   - F10
   - F11
   - {t: '$$mdi:transfer$$', type: trans}
-  - {t: '''', s: '"'}
+  - {t: '`', s: '~'}
   - <
   - '>'
   - {t: '-', s: _}
